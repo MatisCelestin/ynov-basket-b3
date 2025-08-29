@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Équipes</h1>
+<div class="grid">
+  {% for t in items %}
+  <a href="{{ url_for('team_detail', team_id=t.id) }}" class="card">
+    <div class="title">{{ t.full_name }}</div>
+    <div class="muted">{{ t.abbreviation }} – {{ t.city }}</div>
+  </a>
+  {% endfor %}
+</div>
+{% endblock %}

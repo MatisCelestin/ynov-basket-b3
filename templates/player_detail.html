@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ player.first_name }} {{ player.last_name }}</h1>
+
+<div class="detail">
+  <div>
+    <h2>Données du joueur</h2>
+    <table class="kv">
+      {% for k, v in player.items() %}
+        {% if k != 'id' %}
+        <tr>
+          <th>{{ k }}</th>
+          <td>
+            {% if v is mapping %}
+              <pre>{{ v | tojson(indent=2) }}</pre>
+            {% else %}
+              {{ v }}
+            {% endif %}
+          </td>
+        </tr>
+        {% endif %}
+      {% endfor %}
+    </table>
+  </div>
+  {% if team %}
+  <div>
+    <h2>Équipe</h2>
+    <a class="card" href="{{ url_for('team_detail', team_id=team.id) }}">
+      <div class="title">{{ team.full_name }} ({{ team.abbreviation }})</div>
+      <div class="muted">{{ team.city }} – {{ team.conference }} {{ team.division }}</div>
+    </a>
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

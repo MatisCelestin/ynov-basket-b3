@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ynov Basket</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+<header class="topbar">
+  <div class="container">
+    <div class="brand"><a href="{{ url_for('players') }}">🏀 Ynov Basket</a></div>
+    {% if session.get('user_id') %}
+    <nav class="nav">
+      <a href="{{ url_for('players') }}" class="{% if request.path.startswith('/players') %}active{% endif %}">Joueurs</a>
+      <a href="{{ url_for('teams') }}" class="{% if request.path.startswith('/teams') %}active{% endif %}">Équipes</a>
+      <a href="{{ url_for('games') }}" class="{% if request.path.startswith('/games') %}active{% endif %}">Matchs</a>
+    </nav>
+    <div class="auth">
+      <span class="user">👤 {{ session.get('username') }}</span>
+      <a class="btn" href="{{ url_for('logout') }}">Se déconnecter</a>
+    </div>
+    {% endif %}
+  </div>
+</header>
+
+<main class="container">
+  {% with messages = get_flashed_messages(with_categories=true) %}
+    {% if messages %}
+      <div class="flash">
+        {% for category, message in messages %}
+          <div class="alert {{ category }}">{{ message }}</div>
+        {% endfor %}
+      </div>
+    {% endif %}
+  {% endwith %}
+
+  {% block content %}{% endblock %}
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <small>Projet éducatif – API <a href="https://www.balldontlie.io" target="_blank" rel="noopener">balldontlie</a>.</small>
+  </div>
+</footer>
+</body>
+</html>

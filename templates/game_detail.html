@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ home.abbreviation }} VS {{ visitor.abbreviation }}</h1>
+<p class="muted">Date : {{ game.date|fmt_date }}</p>
+
+<div class="detail">
+  <div>
+    <h2>Données du match</h2>
+    <table class="kv">
+      {% for k, v in game.items() %}
+        {% if k != 'id' %}
+        <tr>
+          <th>{{ k }}</th>
+          <td>
+            {% if v is mapping %}
+              <pre>{{ v | tojson(indent=2) }}</pre>
+            {% else %}
+              {{ v }}
+            {% endif %}
+          </td>
+        </tr>
+        {% endif %}
+      {% endfor %}
+    </table>
+  </div>
+
+  <div>
+    <h2>Équipes</h2>
+    <div class="grid">
+      <a class="card" href="{{ url_for('team_detail', team_id=home.id) }}">
+        <div class="title">{{ home.full_name }} ({{ home.abbreviation }})</div>
+      </a>
+      <a class="card" href="{{ url_for('team_detail', team_id=visitor.id) }}">
+        <div class="title">{{ visitor.full_name }} ({{ visitor.abbreviation }})</div>
+      </a>
+    </div>
+  </div>
+</div>
+{% endblock %}

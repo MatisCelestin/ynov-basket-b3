@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Matchs</h1>
+
+<form method="get" class="toolbar">
+  <label>Saison
+    <select name="season" onchange="this.form.submit()">
+      {% for s in range(2015, 2026) %}
+      <option value="{{ s }}" {% if season|int == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+  </label>
+  {# on conserve cursor si on change juste per_page plus tard #}
+</form>
+
+<div class="grid">
+  {% for g in items %}
+  <a href="{{ url_for('game_detail', game_id=g.id) }}" class="card">
+    <div class="title">{{ g.home_team.abbreviation }} VS {{ g.visitor_team.abbreviation }}</div>
+    <div class="muted">{{ g.date|fmt_date }}</div>
+  </a>
+  {% endfor %}
+</div>
+
+{# Nouvelle pagination par cursor #}
+{% set nextc = meta.next_cursor if meta else None %}
+{% if nextc %}
+  <div class="pagination">
+    <a class="btn" href="{{ url_for('games',
+                                     cursor=nextc,
+                                     per_page=(meta.per_page if meta and meta.per_page else 25),
+                                     season=season) }}">
+      Suivant →
+    </a>
+  </div>
+{% endif %}
+{% endblock %}

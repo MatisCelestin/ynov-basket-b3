@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Joueurs</h1>
+
+<div class="grid">
+  {% for p in items %}
+  <a href="{{ url_for('player_detail', player_id=p.id) }}" class="card">
+    <div class="title">{{ p.first_name }} {{ p.last_name }}</div>
+  </a>
+  {% endfor %}
+</div>
+
+{# Nouvelle pagination: un bouton "Suivant" si next_cursor est présent #}
+{% set nextc = meta.next_cursor if meta else None %}
+{% if nextc %}
+  <div class="pagination">
+    <a class="btn" href="{{ url_for('players',
+                                     cursor=nextc,
+                                     per_page=(meta.per_page if meta and meta.per_page else 24)) }}">
+      Suivant →
+    </a>
+  </div>
+{% endif %}
+{% endblock %}

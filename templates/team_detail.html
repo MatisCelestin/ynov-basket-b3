@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>{{ team.full_name }}</h1>
+
+<div class="detail">
+  <div>
+    <h2>Données de l'équipe</h2>
+    <table class="kv">
+      {% for k, v in team.items() %}
+        {% if k != 'id' %}
+        <tr>
+          <th>{{ k }}</th>
+          <td>{{ v }}</td>
+        </tr>
+        {% endif %}
+      {% endfor %}
+    </table>
+  </div>
+
+  <div>
+    <h2>Joueurs (cartes cliquables)</h2>
+    <div class="grid">
+      {% for p in members %}
+      <a href="{{ url_for('player_detail', player_id=p.id) }}" class="card">
+        <div class="title">{{ p.first_name }} {{ p.last_name }}</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</div>
+{% endblock %}

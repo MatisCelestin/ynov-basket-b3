@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="auth-card">
+  <h1>Connexion</h1>
+  <form method="post" class="form">
+    <label>Nom d'utilisateur
+      <input type="text" name="username" required>
+    </label>
+    <label>Mot de passe
+      <input type="password" name="password" required>
+    </label>
+    <button type="submit" class="btn primary">Se connecter</button>
+  </form>
+  <p class="muted">Pas de compte ? <a href="{{ url_for('register') }}">Créer un compte</a></p>
+</section>
+{% endblock %}
